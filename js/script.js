@@ -56,9 +56,11 @@ form.addEventListener('submit', (e) => {
 // event listener for when bubbling up 
 table.addEventListener('click', (e) => {
     if (e.target.textContent === 'X') {
-        const rowNum = e.target.parentElement.parentElement.rowIndex
-        table.deleteRow(rowNum)
-        empCount--
-        empCountOutput.textContent = `(${empCount})`
+        if (confirm('Do you want to delete this employee?')) {
+            const rowNum = e.target.parentElement.parentElement.rowIndex
+            table.deleteRow(rowNum)
+            empCount--
+            empCountOutput.textContent = `(${empCount})`
+        }
     }
 })
